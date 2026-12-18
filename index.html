@@ -47,9 +47,9 @@
   @media (max-width:560px) { .pill { font-size:14px; padding:4px 8px; } #cam { width:116px; height:87px; } }
   #brakeBtn { position:fixed; left:max(12px, env(safe-area-inset-left)); bottom:max(14px, env(safe-area-inset-bottom)); width:110px; height:110px; border-radius:50%; border:3px solid rgba(255,255,255,.5); background:radial-gradient(#e53935, #8e0000); color:#fff; font-weight:900; font-size:18px; touch-action:none; box-shadow:0 6px 18px rgba(0,0,0,.5); }
   #brakeBtn.on { transform:scale(.94); filter:brightness(1.3); }
-  .trk { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:10px 0; }
+  .trk { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; margin:10px 0; }
   .trk .mode canvas { width:100%; height:70px; display:block; margin-bottom:4px; }
-  @media (max-width:560px) { .trk { grid-template-columns:1fr; } #brakeBtn { width:86px; height:86px; } }
+  @media (max-width:560px) { .trk { grid-template-columns:1fr 1fr; } #brakeBtn { width:86px; height:86px; } }
 </style>
 </head>
 
@@ -135,7 +135,27 @@ const TRACKS = [
   { id: 't1', name: 'Đèo Đồi Thông', emoji: '🌲', lvl: 'Vừa', w: 17, kind: 'pine', laps: 3,
     pts: [[0,0],[220,0],[310,-40],[350,-130],[310,-220],[220,-240],[160,-180],[90,-170],[40,-240],[-60,-280],[-160,-240],[-180,-150],[-120,-100],[-170,-40],[-120,0]] },
   { id: 't2', name: 'Grand Prix Sao Mai', emoji: '🏁', lvl: 'Khó', w: 16, kind: 'gp', laps: 3,
-    pts: [[0,0],[420,0],[465,15],[478,55],[445,85],[390,78],[335,100],[305,150],[330,200],[400,215],[520,215],[600,240],[615,300],[565,335],[480,325],[445,348],[400,330],[300,335],[150,345],[30,320],[-60,260],[-95,170],[-75,80],[-45,20]] }
+    pts: [[0,0],[420,0],[465,15],[478,55],[445,85],[390,78],[335,100],[305,150],[330,200],[400,215],[520,215],[600,240],[615,300],[565,335],[480,325],[445,348],[400,330],[300,335],[150,345],[30,320],[-60,260],[-95,170],[-75,80],[-45,20]] },
+  { id: 't3', name: 'Vòng Hồ Sen', emoji: '🪷', lvl: 'Vừa', w: 18, kind: 'park', laps: 3,
+    pts: [[0,0],[13,60],[7,136],[-61,202],[-177,218],[-281,179],[-343,127],[-396,91],[-469,57],[-534,0],[-536,-74],[-469,-133],[-374,-163],[-281,-179],[-186,-184],[-92,-166],[-27,-116],[-6,-56]] },
+  { id: 't4', name: 'Rừng Thông Đà Lạt', emoji: '🌲', lvl: 'Vừa', w: 17, kind: 'pine', laps: 3,
+    pts: [[0,0],[-57,52],[-130,85],[-193,113],[-259,145],[-349,169],[-453,166],[-537,131],[-584,80],[-604,26],[-606,-27],[-583,-79],[-522,-121],[-434,-142],[-345,-145],[-260,-142],[-167,-136],[-69,-112],[-1,-63]] },
+  { id: 't5', name: 'Siêu Tốc Ven Biển', emoji: '🏖️', lvl: 'Vừa', w: 17, kind: 'park', laps: 3,
+    pts: [[0,0],[8,66],[-71,118],[-193,136],[-302,129],[-382,125],[-464,131],[-565,131],[-663,106],[-718,57],[-721,0],[-693,-53],[-648,-101],[-582,-143],[-487,-168],[-382,-163],[-298,-135],[-236,-105],[-168,-81],[-78,-52]] },
+  { id: 't6', name: 'Đường Đua Mặt Trời', emoji: '☀️', lvl: 'Khó', w: 16, kind: 'gp', laps: 3,
+    pts: [[0,0],[33,67],[15,140],[-68,191],[-178,212],[-283,220],[-391,226],[-497,205],[-561,147],[-565,78],[-559,24],[-591,-27],[-634,-99],[-617,-180],[-521,-231],[-396,-239],[-283,-223],[-188,-196],[-112,-156],[-66,-105],[-37,-53]] },
+  { id: 't7', name: 'Đèo Mây Trắng', emoji: '⛰️', lvl: 'Khó', w: 16, kind: 'pine', laps: 3,
+    pts: [[0,0],[-5,59],[-73,105],[-171,127],[-257,139],[-330,162],[-423,193],[-539,200],[-640,169],[-695,114],[-712,55],[-712,0],[-692,-51],[-644,-96],[-578,-130],[-505,-159],[-422,-188],[-319,-204],[-214,-190],[-135,-150],[-85,-101],[-39,-54]] },
+  { id: 't8', name: 'Vòng Cánh Đồng Lúa', emoji: '🌾', lvl: 'Vừa', w: 17, kind: 'park', laps: 3,
+    pts: [[0,0],[-27,51],[-62,99],[-102,149],[-163,201],[-258,234],[-369,231],[-462,198],[-533,158],[-608,126],[-696,90],[-760,34],[-753,-33],[-676,-85],[-581,-114],[-510,-139],[-450,-178],[-367,-220],[-256,-239],[-146,-219],[-65,-173],[-15,-116],[6,-57]] },
+  { id: 't9', name: 'Grand Prix Thủ Đô', emoji: '🏙️', lvl: 'Khó', w: 16, kind: 'gp', laps: 3,
+    pts: [[0,0],[-12,60],[-85,104],[-193,119],[-279,120],[-332,147],[-401,200],[-510,234],[-617,214],[-678,159],[-710,102],[-740,52],[-751,0],[-722,-49],[-672,-90],[-628,-130],[-576,-174],[-496,-205],[-401,-206],[-313,-187],[-234,-166],[-154,-141],[-82,-105],[-29,-57]] },
+  { id: 't10', name: 'Thung Lũng Hoa', emoji: '🌸', lvl: 'Khó', w: 16, kind: 'park', laps: 3,
+    pts: [[0,0],[-39,44],[-98,78],[-139,113],[-179,157],[-250,193],[-347,201],[-439,180],[-509,150],[-567,121],[-616,92],[-659,59],[-701,21],[-735,-24],[-733,-74],[-679,-115],[-593,-138],[-511,-153],[-435,-171],[-349,-184],[-263,-173],[-198,-141],[-148,-108],[-87,-81],[-22,-46]] },
+  { id: 't11', name: 'Đỉnh Núi Sương', emoji: '🌫️', lvl: 'Rất khó', w: 15, kind: 'pine', laps: 3,
+    pts: [[0,0],[2,55],[-61,98],[-152,121],[-229,136],[-293,154],[-362,164],[-432,157],[-497,145],[-576,144],[-690,144],[-801,118],[-838,60],[-781,0],[-693,-41],[-638,-70],[-615,-107],[-581,-148],[-517,-175],[-438,-184],[-357,-185],[-277,-178],[-204,-156],[-151,-121],[-106,-85],[-51,-48]] },
+  { id: 't12', name: 'Grand Prix Ngôi Sao', emoji: '⭐', lvl: 'Rất khó', w: 15, kind: 'gp', laps: 3,
+    pts: [[0,0],[-49,36],[-79,67],[-90,107],[-111,156],[-165,199],[-248,224],[-342,225],[-425,198],[-475,150],[-487,99],[-493,64],[-532,43],[-604,19],[-667,-23],[-675,-72],[-631,-114],[-568,-147],[-502,-176],[-425,-197],[-339,-195],[-266,-167],[-214,-135],[-160,-118],[-84,-110],[-7,-87],[26,-45]] }
 ];
 const ASSIST = {
   de:  { name: 'Dễ', desc: 'Tự phanh trước khúc cua + trợ lái giữ làn', brake: 0.92, steer: 1, ai: [0.68, 0.8] },
@@ -199,7 +219,7 @@ const opts = loadLS('dx_opts', { music: true, assist: 'de', track: 0, view: 'roa
 if (!opts.view) opts.view = 'road';
 const VIEWS = { road: { name: 'Êm dịu', desc: 'Xoay chậm theo đường, ít chóng mặt' }, map: { name: 'Bản đồ', desc: 'Không xoay màn hình – dễ chịu nhất' }, chase: { name: 'Bám đuôi', desc: 'Xoay theo xe như cũ (dễ chóng mặt)' } };
 let camX = 0, camY = 0, camW = 0;
-assist = opts.assist in ASSIST ? opts.assist : 'de'; trackIdx = clamp(opts.track | 0, 0, 2);
+assist = opts.assist in ASSIST ? opts.assist : 'de'; trackIdx = clamp(opts.track | 0, 0, TRACKS.length - 1); TRACKS.forEach(T => { if (!board[T.id]) board[T.id] = []; });
 
 function makeCar(i, slot, isPlayer, skill) {
   const S = TR.S, N = TR.N, back = 10 + Math.floor(slot / 2) * 15 + (slot % 2) * 7.5, idx = (N - Math.round(back / TR.ds)) % N, s = S[idx], side = slot % 2 ? 1 : -1, off = side * TR.T.w * 0.22;
@@ -695,8 +715,12 @@ const keys = {}; window.addEventListener('keydown', e => { keys[e.key] = 1; if (
 
 /* ------------------------------ Màn hình ------------------------------ */
 const screenEl = $('screen'), card = $('card');
-function showCard(html) { card.innerHTML = html; screenEl.classList.remove('hidden'); card.scrollTop = 0; card.querySelectorAll('[data-act]').forEach(el => el.onclick = () => doAction(el.dataset.act, el)); }
-function hideCard() { screenEl.classList.add('hidden'); }
+let autoT = null; function stopAuto() { clearInterval(autoT); autoT = null; const sp = card.querySelector('.autoN'); if (sp) sp.textContent = ''; }
+function armAuto() { const nx = card.querySelector('[data-act=next]'); if (!nx) return; const sp = document.createElement('small'); sp.className = 'autoN'; sp.style.cssText = 'opacity:.8;margin-left:6px;font-weight:600'; nx.appendChild(sp); let n = 8;
+  const tick = () => { sp.textContent = `(tự qua sau ${n}s)`; if (n-- <= 0) { stopAuto(); if (!screenEl.classList.contains('hidden') && card.contains(nx)) nx.click(); } }; tick(); autoT = setInterval(tick, 1000);
+  const cancel = e => { if (!nx.contains(e.target)) stopAuto(); }; card.addEventListener('pointerdown', cancel, { once: true }); card.addEventListener('input', cancel, { once: true }); }
+function showCard(html) { stopAuto(); card.innerHTML = html; screenEl.classList.remove('hidden'); card.scrollTop = 0; card.querySelectorAll('[data-act]').forEach(el => el.onclick = () => doAction(el.dataset.act, el)); setTimeout(armAuto, 0); }
+function hideCard() { stopAuto(); screenEl.classList.add('hidden'); }
 function showLoading(a, b) { showCard(`<h2>⏳ ${a}</h2>${b ? `<p class="sub">${b}</p>` : ''}`); }
 let toastT = null; function toast(html, ms) { const el = $('toast'); el.innerHTML = html; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 3000); }
 function boardTable(list, me) { return list.length ? `<table class="lb">${list.map((e, i) => `<tr class="${e === me ? 'me' : ''}"><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${escH(e.n)} <span style="opacity:.7">· về thứ ${e.p}</span></td><td>${fmtT(e.s)}</td></tr>`).join('')}</table>` : '<p class="sub">Chưa có ai</p>'; }
@@ -717,7 +741,7 @@ function showMenu() {
   card.querySelectorAll('.trk canvas').forEach((cv, i) => trackThumb(cv, TRACKS[i]));
   const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked);
 }
-function showBoard() { showCard(`<h2>🏆 Bảng xếp hạng (tổng thời gian ${TRACKS[0].laps} vòng)</h2>${TRACKS.map(T => `<p class="sub">${T.emoji} ${T.name}</p>${boardTable(board[T.id].slice(0, 10))}`).join('')}<button class="btn" data-act="menu">‹ Quay lại</button>`); }
+function showBoard() { showCard(`<h2>🏆 Bảng xếp hạng (tổng thời gian ${TRACKS[0].laps} vòng)</h2>${TRACKS.filter((T, i) => i < 3 || board[T.id].length).map(T => `<p class="sub">${T.emoji} ${T.name}</p>${boardTable(board[T.id].slice(0, 10))}`).join('')}<button class="btn" data-act="menu">‹ Quay lại</button>`); }
 function doAction(act, el) {
   audio(); sfx.click();
   if (act === 'track') { trackIdx = +el.dataset.i; opts.track = trackIdx; saveLS('dx_opts', opts); return showMenu(); }
@@ -735,6 +759,7 @@ function doAction(act, el) {
     }); return;
   }
   if (act === 'again') return startRace();
+  if (act === 'next') { trackIdx = Math.min(TRACKS.length - 1, trackIdx + 1); opts.track = trackIdx; saveLS('dx_opts', opts); return startRace(); }
   if (act === 'resume') { app = 'play'; hideCard(); }
 }
 function startRace() {
@@ -762,7 +787,7 @@ function showResults() {
     <div class="stats"><span class="stat">⏱ Tổng: <b>${fmtT(player.finish)}</b></span><span class="stat">⚡ Vòng nhanh nhất: <b>${fmtT(player.best)}</b></span></div>
     <table class="lb">${rows}</table>
     ${entry ? `<p class="rank">🏆 Bảng xếp hạng: <b>hạng ${rank + 1}</b>! Tên: <input id="pname" maxlength="16" value="${escH(entry.n)}"></p>` : ''}
-    <div class="row"><button class="btn" data-act="again">🔁 Đua lại</button><button class="btn ghost" data-act="menu">☰ Chọn đường đua</button>${HOME ? `<a class="btn ghost" href="${HOME}">🏠 Trang chủ</a>` : ''}</div>`);
+    <div class="row"><button class="btn" data-act="again">🔁 Đua lại</button>${trackIdx + 1 < TRACKS.length ? `<button class="btn" data-act="next">▶ Đường đua tiếp: ${TRACKS[trackIdx + 1].name}</button>` : ''}<button class="btn ghost" data-act="menu">☰ Chọn đường đua</button>${HOME ? `<a class="btn ghost" href="${HOME}">🏠 Trang chủ</a>` : ''}</div>`);
   const pn = $('pname'); if (pn && entry) pn.oninput = () => { const v = pn.value.trim().slice(0, 16); entry.n = v || 'Tay đua'; prof.name = v; saveLS('dx_board', board); saveLS('dx_prof', prof); };
 }
 function togglePause() { if (app === 'play') { app = 'pause'; engine.stop(); oppSnd.stop(); showCard(`<h2>⏸ Tạm dừng</h2><div class="row"><button class="btn" data-act="resume">▶ Tiếp tục</button><button class="btn ghost" data-act="menu">☰ Menu</button></div>`); } else if (app === 'pause') { app = 'play'; hideCard(); engine.start(); oppSnd.start(); } }
