@@ -522,7 +522,7 @@ const lateral = (x, y, i) => { const s = TR.S[i]; return (x - s.x) * s.nx + (y -
 const VIS = 1.75; // xe vẽ to hơn thực tế cho dễ nhìn
 const CAR = { m: 1250, wb: 2.6, len: 4.6, wid: 1.95, r: 0.33, gears: [3.3, 2.35, 1.8, 1.42, 1.16, 0.97], fd: 3.6, idle: 1000, red: 8600, tq: 430, cyl: 8 };
 const COLORS = [['#ffd600', '#111111'], ['#1565c0', '#ffffff'], ['#2e7d32', '#ffffff'], ['#d32f2f', '#ffffff'], ['#6a1b9a', '#e0e0e0'], ['#ef6c00', '#263238'], ['#00838f', '#ffffff'], ['#37474f', '#ff5252']];
-const NAMES = ['Minh "Tia Chớp"', 'Lan Phong', 'Tuấn Bão', 'Hùng Gió', 'Mai Sấm', 'Khoa Lửa', 'Vy Sao Băng'];
+const NAMES = ['Tia Chớp', 'Mũi Tên', 'Bão Táp', 'Gió Lốc', 'Sấm Rền', 'Ngọn Lửa', 'Sao Băng'];
 function torque(rpm) { const x = rpm / 6400; return CAR.tq * (x < 1 ? 0.62 + 0.38 * x : Math.max(0.45, 1 - (x - 1) * 0.95)); }
 function rpmFor(v, g) { return Math.abs(v) / (TAU * CAR.r) * 60 * CAR.gears[g] * CAR.fd; }
 
